@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Course Notes</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/web/pdf_viewer.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="viewer">
@@ -16,9 +17,32 @@
 </header>
 <main class="panes">
 <div id="source"><p class="status">Loading the source…</p></div>
-<div id="divider"></div>
-<iframe id="frame" title="PDF"></iframe>
+<div id="divider">
+<div class="jumps">
+<button id="toPdf" type="button" disabled title="Go to code location in PDF" aria-label="Go to code location in PDF"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+<button id="toCode" type="button" disabled title="Go to PDF location in code" aria-label="Go to PDF location in code"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg></button>
+</div>
+</div>
+<section class="preview">
+<div class="tools">
+<a class="tool" id="save" download title="Download PDF" aria-label="Download PDF"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7L8 10.5 11.5 7M3 13.5h10"/></svg></a>
+<button class="tool" id="invert" type="button" aria-pressed="false" title="Invert PDF colors" aria-label="Invert PDF colors"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path class="fill" d="M8 2.5a5.5 5.5 0 0 1 0 11z"/></svg></button>
+<span class="gap"></span>
+<button class="tool" id="previous" type="button" title="Previous page" aria-label="Previous page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 10l4-4 4 4"/></svg></button>
+<button class="tool" id="next" type="button" title="Next page" aria-label="Next page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+<input id="page" type="number" min="1" value="1" aria-label="Page number">
+<span>/ <span id="pages">…</span></span>
+<span class="gap"></span>
+<button class="tool" id="out" type="button" title="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9"/></svg></button>
+<span id="zoom">100%</span>
+<button class="tool" id="in" type="button" title="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8 3.5v9"/></svg></button>
+</div>
+<div class="stage">
+<div id="viewerContainer" tabindex="0"><div id="viewer" class="pdfViewer"></div></div>
+<p id="problem" class="status"></p>
+</div>
+</section>
 </main>
-<script src="view.js"></script>
+<script type="module" src="view.js"></script>
 </body>
 </html>
