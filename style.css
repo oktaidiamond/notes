@@ -24,7 +24,7 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 #field path { opacity: 0.16; transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s, stroke 0.3s; }
 #field path.near { opacity: 0.6; }
 .courses { list-style: none; margin: 2.5rem 0 4rem; padding: 0; display: grid; gap: 1rem; }
-.courses li { position: relative; display: grid; grid-template-columns: 12.5rem 1fr auto; align-items: center; gap: 1.75rem; padding: 1rem 1.5rem 1rem 1rem; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; }
+.courses li { position: relative; display: grid; grid-template-columns: 12.5rem 1fr; align-items: center; gap: 1.75rem; padding: 1rem 1.5rem 1rem 1rem; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; }
 .courses li:hover, .courses li:focus-within { transform: translateY(-3px); border-color: var(--line); box-shadow: 0 14px 30px -18px #0006; }
 .plate { width: 100%; aspect-ratio: 200 / 130; fill: none; stroke: var(--line); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .plate .faint { opacity: 0.35; stroke-width: 1.1; }
@@ -44,17 +44,12 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .about small { color: var(--muted); }
 .open { text-decoration: none; }
 .open::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
-.actions { position: relative; z-index: 1; display: flex; gap: 0.5rem; }
 .button { display: inline-block; white-space: nowrap; padding: 0.45rem 0.9rem; border: 1px solid var(--rule); border-radius: 8px; text-decoration: none; font-size: 0.9rem; transition: background 0.2s, border-color 0.2s, transform 0.1s; }
 .button:hover { border-color: var(--line); background: color-mix(in srgb, var(--line) 10%, transparent); }
 .button:active { transform: scale(0.96); }
-.solid, .solid:hover { background: var(--ink); border-color: var(--ink); color: var(--page); }
-.solid:hover { opacity: 0.85; }
 @media (max-width: 720px) {
   .hero .wrap { padding-top: 3.25rem; padding-bottom: 2.5rem; }
   .courses li { grid-template-columns: 7rem 1fr; gap: 0.75rem 1rem; padding: 1rem; }
-  .actions { grid-column: 1 / -1; }
-  .actions .button { flex: 1; text-align: center; }
   #field { opacity: 0.5; }
   .bar { gap: 0.5rem; padding: 0.6rem 0.75rem; }
   .bar .button { padding: 0.35rem 0.6rem; font-size: 0.8rem; }
