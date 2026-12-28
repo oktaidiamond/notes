@@ -19,23 +19,37 @@
 <div id="source"><p class="status">Loading the source…</p></div>
 <div id="divider">
 <div class="jumps">
-<button id="toPdf" type="button" disabled title="Go to code location in PDF" aria-label="Go to code location in PDF"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
-<button id="toCode" type="button" disabled title="Go to PDF location in code" aria-label="Go to PDF location in code"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg></button>
+<button id="toPdf" type="button" disabled data-tip="Go to code location in PDF" aria-label="Go to code location in PDF"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+<button id="toCode" type="button" disabled data-tip="Go to PDF location in code (Tip: double click on the PDF for best results)" aria-label="Go to PDF location in code"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg></button>
 </div>
 </div>
 <section class="preview">
 <div class="tools">
-<a class="tool" id="save" download title="Download PDF" aria-label="Download PDF"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7L8 10.5 11.5 7M3 13.5h10"/></svg></a>
-<button class="tool" id="invert" type="button" aria-pressed="false" title="Invert PDF colors" aria-label="Invert PDF colors"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path class="fill" d="M8 2.5a5.5 5.5 0 0 1 0 11z"/></svg></button>
+<a class="tool" id="save" download data-tip="Download PDF" aria-label="Download PDF"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7L8 10.5 11.5 7M3 13.5h10"/></svg></a>
 <span class="gap"></span>
-<button class="tool" id="previous" type="button" title="Previous page" aria-label="Previous page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 10l4-4 4 4"/></svg></button>
-<button class="tool" id="next" type="button" title="Next page" aria-label="Next page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+<button class="tool" id="invert" type="button" aria-pressed="false" data-tip="Invert PDF preview colors" aria-label="Invert PDF preview colors"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path class="fill" d="M8 2.5a5.5 5.5 0 0 1 0 11z"/></svg></button>
+<button class="tool" id="previous" type="button" data-tip="Previous page" aria-label="Previous page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 10l4-4 4 4"/></svg></button>
+<button class="tool" id="next" type="button" data-tip="Next page" aria-label="Next page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
 <input id="page" type="number" min="1" value="1" aria-label="Page number">
 <span>/ <span id="pages">…</span></span>
-<span class="gap"></span>
-<button class="tool" id="out" type="button" title="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9"/></svg></button>
-<span id="zoom">100%</span>
-<button class="tool" id="in" type="button" title="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8 3.5v9"/></svg></button>
+<button class="tool spaced" id="out" type="button" data-tip="Zoom out" data-shortcut="-" aria-label="Zoom out"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9"/></svg></button>
+<button class="tool" id="in" type="button" data-tip="Zoom in" data-shortcut="+" aria-label="Zoom in"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8 3.5v9"/></svg></button>
+<div class="zoom">
+<button id="zoom" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Zoom options">100%</button>
+<div id="menu" hidden>
+<input id="percent" type="text" inputmode="numeric" aria-label="Zoom percentage">
+<hr>
+<button type="button" id="menuIn"><span>Zoom in</span><kbd data-key="+"></kbd></button>
+<button type="button" id="menuOut"><span>Zoom out</span><kbd data-key="-"></kbd></button>
+<button type="button" id="fitWidth"><span>Fit to width</span><kbd data-key="0"></kbd></button>
+<button type="button" id="fitHeight"><span>Fit to height</span><kbd data-key="9"></kbd></button>
+<hr>
+<button type="button" id="present"><span>Presentation mode</span></button>
+<hr>
+<p>Zoom to</p>
+<button type="button" data-zoom="50"><span>50%</span></button><button type="button" data-zoom="75"><span>75%</span></button><button type="button" data-zoom="100"><span>100%</span></button><button type="button" data-zoom="150"><span>150%</span></button><button type="button" data-zoom="200"><span>200%</span></button><button type="button" data-zoom="400"><span>400%</span></button>
+</div>
+</div>
 </div>
 <div class="stage">
 <div id="viewerContainer" tabindex="0"><div id="viewer" class="pdfViewer"></div></div>

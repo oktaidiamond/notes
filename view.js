@@ -67,10 +67,10 @@ const eventBus = new EventBus();
 const linkService = new PDFLinkService({ eventBus, externalLinkTarget: 2 });
 const viewer = new PDFViewer({ container, eventBus, linkService, removePageBorders: true });
 linkService.setViewer(viewer);
-let fit = true;
+let fit = "page-width";
 
 eventBus.on("pagesinit", () => {
-  viewer.currentScaleValue = "page-width";
+  viewer.currentScaleValue = fit;
   $("pages").textContent = viewer.pagesCount;
   $("page").max = viewer.pagesCount;
 });
@@ -86,15 +86,95 @@ const documentReady = pdfjs.getDocument(pdf).promise
     $("problem").textContent = "The PDF didn’t load. Refresh the page, or use Open PDF.";
   });
 
-function zoomBy(factor) {
+function setZoom(scale) {
   if (!viewer.pdfDocument) return;
-  fit = false;
-  viewer.currentScale = Math.min(5, Math.max(0.25, viewer.currentScale * factor));
+  fit = null;
+  viewer.currentScale = Math.min(4, Math.max(0.25, scale));
+}
+const zoomBy = factor => setZoom(viewer.currentScale * factor);
+function setFit(value) {
+  if (!viewer.pdfDocument) return;
+  fit = value;
+  viewer.currentScaleValue = value;
 }
 $("out").addEventListener("click", () => zoomBy(1 / 1.15));
 $("in").addEventListener("click", () => zoomBy(1.15));
-$("previous").addEventListener("click", () => { if (viewer.pdfDocument && viewer.currentPageNumber > 1) viewer.currentPageNumber -= 1; });
-$("next").addEventListener("click", () => { if (viewer.pdfDocument && viewer.currentPageNumber < viewer.pagesCount) viewer.currentPageNumber += 1; });
+
+const menu = $("menu");
+const zoomButton = $("zoom");
+function toggleMenu(open) {
+  menu.hidden = !open;
+  zoomButton.setAttribute("aria-expanded", open);
+  if (open) $("percent").value = zoomButton.textContent;
+}
+zoomButton.addEventListener("click", () => toggleMenu(menu.hidden));
+document.addEventListener("pointerdown", event => { if (!event.target.closest(".zoom")) toggleMenu(false); });
+$("percent").addEventListener("keydown", event => {
+  if (event.key !== "Enter") return;
+  const value = parseFloat($("percent").value);
+  if (value > 0) setZoom(value / 100);
+  toggleMenu(false);
+});
+menu.addEventListener("click", event => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  if (button.dataset.zoom) setZoom(button.dataset.zoom / 100);
+  if (button.id === "menuIn") zoomBy(1.15);
+  if (button.id === "menuOut") zoomBy(1 / 1.15);
+  if (button.id === "fitWidth") setFit("page-width");
+  if (button.id === "fitHeight") setFit("page-height");
+  if (button.id === "present") present();
+  toggleMenu(false);
+});
+
+const stage = document.querySelector(".stage");
+let beforePresenting = null;
+function present() {
+  if (!viewer.pdfDocument) return;
+  beforePresenting = { fit, scale: viewer.currentScale };
+  stage.requestFullscreen();
+}
+if (!stage.requestFullscreen) $("present").hidden = true;
+document.addEventListener("fullscreenchange", () => {
+  const page = viewer.currentPageNumber;
+  if (document.fullscreenElement === stage) {
+    stage.classList.add("presenting");
+    container.focus();
+    setTimeout(() => { setFit("page-fit"); viewer.currentPageNumber = page; }, 100);
+  } else if (beforePresenting) {
+    stage.classList.remove("presenting");
+    const { fit: oldFit, scale } = beforePresenting;
+    beforePresenting = null;
+    setTimeout(() => { oldFit ? setFit(oldFit) : setZoom(scale); viewer.currentPageNumber = page; }, 100);
+  }
+});
+function step(amount) {
+  const number = viewer.currentPageNumber + amount;
+  if (number >= 1 && number <= viewer.pagesCount) viewer.currentPageNumber = number;
+}
+
+const mac = /Mac|iPhone|iPad/.test(navigator.platform);
+const shortcut = key => (mac ? "⌘" : "Ctrl+") + key;
+for (const node of document.querySelectorAll("kbd[data-key]")) node.textContent = shortcut(node.dataset.key);
+for (const node of document.querySelectorAll("[data-shortcut]")) node.dataset.tip += `\n${shortcut(node.dataset.shortcut)}`;
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") toggleMenu(false);
+  if (stage.classList.contains("presenting")) {
+    const amount = { ArrowRight: 1, ArrowDown: 1, PageDown: 1, " ": 1, ArrowLeft: -1, ArrowUp: -1, PageUp: -1 }[event.key];
+    if (amount) {
+      event.preventDefault();
+      step(amount);
+    }
+    return;
+  }
+  if (mac ? !event.metaKey : !event.ctrlKey) return;
+  const action = { "=": () => zoomBy(1.15), "+": () => zoomBy(1.15), "-": () => zoomBy(1 / 1.15), "0": () => setFit("page-width"), "9": () => setFit("page-height") }[event.key];
+  if (!action) return;
+  event.preventDefault();
+  action();
+});
+$("previous").addEventListener("click", () => step(-1));
+$("next").addEventListener("click", () => step(1));
 $("invert").addEventListener("click", () => {
   const inverted = $("viewer").classList.toggle("inverted");
   $("invert").setAttribute("aria-pressed", inverted);
@@ -110,7 +190,7 @@ container.addEventListener("wheel", event => {
   zoomBy(Math.exp(-event.deltaY / 200));
 }, { passive: false });
 new ResizeObserver(() => {
-  if (fit && viewer.pdfDocument && container.clientWidth) viewer.currentScaleValue = "page-width";
+  if (fit && viewer.pdfDocument && container.clientWidth) viewer.currentScaleValue = fit;
 }).observe(container);
 
 let synctex = null;
@@ -126,7 +206,7 @@ fetch(sync, { cache: "no-cache" })
     $("toCode").disabled = false;
   })
   .catch(() => {
-    $("toPdf").title = $("toCode").title = "Jumping isn’t available for these notes right now";
+    $("toPdf").dataset.tip = $("toCode").dataset.tip = "Jumping isn’t available for these notes right now";
   });
 
 let marks = [];
