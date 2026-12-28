@@ -64,7 +64,7 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .viewer { height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
 .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; padding: 0.65rem 1rem; border-bottom: 1px solid var(--rule); view-transition-name: top; }
 .bar h1 { margin: 0 auto 0 0; font: 700 1.3rem/1.2 var(--serif); }
-.panes { flex: 1; min-height: 0; display: grid; grid-template-columns: var(--split, 50%) 10px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+.panes { flex: 1; min-height: 0; display: grid; grid-template-columns: var(--split, 25%) 10px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
 #source { margin: 0; padding: 0.75rem 0; overflow: auto; background: var(--card); font: 13px/1.65 ui-monospace, Menlo, Consolas, monospace; counter-reset: line; animation: fade 0.4s ease both; }
 .row { display: block; position: relative; padding: 0 1rem 0 4.25rem; white-space: pre-wrap; overflow-wrap: anywhere; min-height: 1.65em; counter-increment: line; }
 .row::before { content: counter(line); position: absolute; left: 0; width: 3.25rem; text-align: right; color: var(--muted); opacity: 0.6; user-select: none; }
@@ -83,7 +83,7 @@ iframe { width: 100%; height: 100%; border: 0; opacity: 0; transition: opacity 0
 iframe.ready { opacity: 1; }
 @keyframes fade { from { opacity: 0; } }
 @media (max-width: 800px) {
-  .panes { grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--split, 50%) 14px minmax(0, 1fr); }
+  .panes { grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--split, 25%) 14px minmax(0, 1fr); }
   #divider, .panes.dragging { cursor: row-resize; }
   #divider::after, #divider:hover::after, .dragging #divider::after { width: 48px; height: 4px; }
 }
