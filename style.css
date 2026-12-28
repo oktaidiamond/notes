@@ -72,7 +72,8 @@ a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
   #field { opacity: 0.5; }
   .bar { gap: 0.5rem; padding: 0.6rem 0.75rem; }
   .bar .button { padding: 0.35rem 0.6rem; font-size: 0.8rem; }
-  .bar h1 { font-size: 1.1rem; }
+  .bar h1 { font-size: 1.1rem; order: -1; flex-basis: 100%; }
+  .bar .button { flex: 1; text-align: center; }
 }
 .viewer { height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
 .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; padding: 0.65rem 1rem; background: var(--blue); color: #fff; border-bottom: 3px solid var(--gold); view-transition-name: top; }
