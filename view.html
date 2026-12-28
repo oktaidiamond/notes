@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/web/pdf_viewer.css">
 <link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
 </head>
 <body class="viewer">
 <header class="bar">
@@ -14,6 +15,7 @@
 <h1 id="name"></h1>
 <a class="button" id="tex" download>Download .tex</a>
 <a class="button" id="pdf" download>Download .pdf</a>
+<button class="button theme" id="theme" type="button"><svg class="moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg><svg class="sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.600 11.600L13 13M13 3l-1.400 1.400M4.400 11.600L3 13"/></svg></button>
 </header>
 <main class="panes">
 <div id="source"><p class="status">Loading the source…</p></div>

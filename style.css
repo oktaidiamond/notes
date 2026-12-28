@@ -23,6 +23,12 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 #field { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--ink); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; -webkit-mask-image: linear-gradient(90deg, transparent 45%, #000 75%); mask-image: linear-gradient(90deg, transparent 45%, #000 75%); }
 #field path { opacity: 0.16; transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s, stroke 0.3s; }
 #field path.near { opacity: 0.6; }
+.button.theme { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; padding: 0; background: Canvas; color: CanvasText; cursor: pointer; }
+.theme svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.theme .sun, .theme.dark .moon { display: none; }
+.theme.dark .sun { display: block; }
+.hero .theme { position: absolute; top: 1rem; right: 1rem; }
+.theme[data-tip]::after { left: auto; right: 0; transform: none; }
 .courses { list-style: none; margin: 2.5rem 0 4rem; padding: 0; display: grid; gap: 1rem; }
 .courses li { position: relative; display: grid; grid-template-columns: 12.5rem 1fr; align-items: center; gap: 1.75rem; padding: 1rem 1.5rem 1rem 1rem; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; }
 .courses li:hover, .courses li:focus-within { transform: translateY(-3px); border-color: var(--line); box-shadow: 0 14px 30px -18px #0006; }
@@ -53,7 +59,9 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   #field { opacity: 0.5; }
   .bar { gap: 0.5rem; padding: 0.6rem 0.75rem; }
   .bar .button { padding: 0.35rem 0.6rem; font-size: 0.8rem; }
-  .bar h1 { font-size: 1.1rem; order: -1; flex-basis: 100%; }
+  .bar h1 { font-size: 1.1rem; order: -2; flex: 1; }
+  .bar .button.theme { order: -1; flex: none; width: 2rem; height: 2rem; padding: 0; }
+  .bar::after { content: ""; order: -1; flex-basis: 100%; margin-top: -0.5rem; }
   .bar .button { flex: 1; text-align: center; }
 }
 .viewer { height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
@@ -100,7 +108,7 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 #menu hr { border: 0; border-top: 1px solid var(--rule); margin: 0.35rem 0; }
 #menu p { margin: 0; padding: 0.2rem 0.9rem; color: var(--muted); font-size: 0.75rem; }
 #percent { display: block; width: calc(100% - 1.8rem); margin: 0.2rem 0.9rem; padding: 0.3rem 0.5rem; border: 1px solid var(--rule); border-radius: 6px; background: none; color: inherit; font: inherit; }
-[data-tip] { position: relative; }
+[data-tip]:not(.hero .theme) { position: relative; }
 [data-tip]::after { content: attr(data-tip); position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); z-index: 20; width: max-content; max-width: 17rem; padding: 0.35rem 0.6rem; border-radius: 4px; background: #111418; color: #fff; font: 12px/1.4 var(--sans); white-space: pre-line; text-align: left; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity 0.15s; }
 [data-tip]:hover::after, [data-tip]:focus-visible::after { opacity: 1; visibility: visible; }
 .jumps [data-tip]::after { top: 50%; left: calc(100% + 10px); transform: translateY(-50%); }
