@@ -4,21 +4,73 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Course Notes</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<link rel="stylesheet" href="style.css">
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.5 system-ui, sans-serif; height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
+header { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; align-items: center; padding: 0.6rem 1rem; border-bottom: 1px solid #8884; }
+header strong { margin-right: auto; }
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: var(--split, 50%) 8px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+#divider { background: #8884; cursor: col-resize; touch-action: none; }
+#divider:hover, main.dragging #divider { background: #8888; }
+main.dragging { user-select: none; cursor: col-resize; }
+main.dragging iframe { pointer-events: none; }
+pre { margin: 0; padding: 1rem; overflow: auto; font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+iframe { width: 100%; height: 100%; border: 0; }
+@media (max-width: 800px) {
+  main { grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--split, 50%) 8px minmax(0, 1fr); }
+  #divider, main.dragging { cursor: row-resize; }
+}
+</style>
 </head>
-<body class="viewer">
-<header class="bar">
-<a class="button" href="/notes/">All notes</a>
-<h1 id="name"></h1>
-<a class="button" id="tex" download>Download .tex</a>
-<a class="button" id="pdf">Open PDF</a>
+<body>
+<header>
+<strong id="name"></strong>
+<a href="/notes/">All notes</a>
+<a id="tex" download>Download .tex</a>
+<a id="pdf">Open PDF</a>
 </header>
-<main class="panes">
-<div id="source"><p class="status">Loading the source…</p></div>
+<main>
+<pre id="source">Loading…</pre>
 <div id="divider"></div>
 <iframe id="frame" title="PDF"></iframe>
 </main>
-<script src="view.js"></script>
+<script>
+const names = { cs61a: "CS 61A", math52: "MATH 52", math53: "MATH 53", math54: "MATH 54", math55: "MATH 55" };
+const requested = new URLSearchParams(location.search).get("c");
+const course = Object.hasOwn(names, requested) ? requested : "math52";
+const pdf = `/${course}-notes/${course}.pdf`;
+const tex = `/${course}-notes/main.tex`;
+document.title = `${names[course]} · Course Notes`;
+document.getElementById("name").textContent = names[course];
+document.getElementById("pdf").href = pdf;
+document.getElementById("frame").src = pdf;
+const download = document.getElementById("tex");
+download.href = tex;
+download.download = `${course}.tex`;
+const source = document.getElementById("source");
+fetch(tex)
+  .then(response => {
+    if (!response.ok) throw new Error(response.status);
+    return response.text();
+  })
+  .then(text => { source.textContent = text; })
+  .catch(() => { source.textContent = "The source could not be loaded."; });
+const panes = document.querySelector("main");
+const divider = document.getElementById("divider");
+divider.addEventListener("pointerdown", event => {
+  event.preventDefault();
+  divider.setPointerCapture(event.pointerId);
+  panes.classList.add("dragging");
+});
+divider.addEventListener("pointermove", event => {
+  if (!panes.classList.contains("dragging")) return;
+  const box = panes.getBoundingClientRect();
+  const stacked = matchMedia("(max-width: 800px)").matches;
+  const share = stacked ? (event.clientY - box.top) / box.height : (event.clientX - box.left) / box.width;
+  panes.style.setProperty("--split", `${Math.min(85, Math.max(15, share * 100))}%`);
+});
+divider.addEventListener("lostpointercapture", () => panes.classList.remove("dragging"));
+</script>
 </body>
 </html>
