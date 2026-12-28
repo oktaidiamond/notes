@@ -15,8 +15,7 @@ const $ = id => document.getElementById(id);
 document.title = `${names[course]} · Course Notes`;
 $("name").textContent = names[course];
 $("pdf").href = pdf;
-$("save").href = pdf;
-$("save").download = `${course}.pdf`;
+$("pdf").download = `${course}.pdf`;
 $("tex").href = tex;
 $("tex").download = `${course}.tex`;
 
@@ -83,7 +82,7 @@ const documentReady = pdfjs.getDocument(pdf).promise
     linkService.setDocument(loaded);
   })
   .catch(() => {
-    $("problem").textContent = "The PDF didn’t load. Refresh the page, or use Open PDF.";
+    $("problem").textContent = "The PDF didn’t load. Refresh the page, or use Download .pdf.";
   });
 
 function setZoom(scale) {
