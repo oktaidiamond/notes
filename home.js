@@ -92,7 +92,12 @@ let lastWidth = innerWidth;
 addEventListener("resize", () => { if (innerWidth !== lastWidth) { lastWidth = innerWidth; drawField(); } });
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const hero = document.querySelector(".hero");
-  const turnTo = (tick, angle) => tick.setAttribute("transform", `translate(${tick.dataset.x} ${tick.dataset.y}) rotate(${angle})`);
+  const turnTo = (tick, angle) => {
+    const current = Number(tick.dataset.turn ?? tick.dataset.angle);
+    const step = ((((Number(angle) - current + 180) % 360) + 360) % 360) - 180;
+    tick.dataset.turn = current + step;
+    tick.setAttribute("transform", `translate(${tick.dataset.x} ${tick.dataset.y}) rotate(${tick.dataset.turn})`);
+  };
   let frame = 0;
   hero.addEventListener("pointermove", event => {
     cancelAnimationFrame(frame);
