@@ -58,7 +58,7 @@ const figures = {
     const f = x => 62 - 30 * Math.sin((x - 20) / 38) - (x - 20) * 0.12;
     for (let i = 0; i < 10; i++) {
       const x = 22 + i * 16;
-      add(svg, "rect", { x, y: f(x + 8), width: 14, height: 110 - f(x + 8), class: "rise", style: `--delay:${i * 0.06}s` });
+      add(svg, "rect", { x, y: f(x + 8), width: 16, height: 110 - f(x + 8), class: "rise", style: `--delay:${i * 0.06}s` });
     }
     stroke(svg, "M14 110H190M22 120V12", 0, "faint");
     stroke(svg, line(Array.from({ length: 81 }, (_, i) => [20 + i * 2.1, f(20 + i * 2.1)])), 0.55, "bold gold");
