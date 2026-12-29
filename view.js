@@ -20,20 +20,68 @@ $("tex").href = tex;
 $("tex").download = `${course}.tex`;
 
 const source = $("source");
-const token = /(\\[a-zA-Z]+\*?|\\[\s\S])|(%.*$)|(\$\$?)|([{}\[\]])/g;
+const token = /(%.*$)|\\(begin|end)(\s*)\{([^{}]*)\}|(\\[a-zA-Z@]+\*?)|(\\[\s\S])|(\$\$?)|([{}\[\]])/g;
 const escape = text => text.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
-const wrap = (kind, text) => `<span class="${kind}">${escape(text)}</span>`;
+const wrap = (kind, text) => kind && text ? `<span class="${kind}">${escape(text)}</span>` : escape(text);
+const mathEnvironments = /^(math|displaymath|equation|align|alignat|flalign|gather|multline|eqnarray)\*?$/;
+const rawEnvironments = /^(verbatim|lstlisting|minted)\*?$/;
+const textCommands = /^\\(text[a-z]*|mbox|intertext)\*?$/;
+let math = false;
+let raw = null;
+let textNext = false;
+const groups = [];
 function highlight(line) {
   let html = "";
   let last = 0;
-  for (const match of line.matchAll(token)) {
-    const [text, command, comment, dollar] = match;
-    const isMath = dollar || /^\\[()\[\]]$/.test(text);
-    const kind = comment ? "comment" : isMath ? "math" : command ? "command" : "brace";
-    html += escape(line.slice(last, match.index)) + wrap(kind, text);
-    last = match.index + text.length;
+  if (raw) {
+    const end = line.indexOf(`\\end{${raw}}`);
+    if (end < 0) return escape(line);
+    html = escape(line.slice(0, end));
+    last = end;
+    raw = null;
   }
-  return html + escape(line.slice(last));
+  const scan = new RegExp(token);
+  scan.lastIndex = last;
+  let match;
+  while ((match = scan.exec(line))) {
+    const [text, comment, edge, space, environment, command, symbol, dollar, brace] = match;
+    html += wrap(math && "string", line.slice(last, match.index));
+    last = scan.lastIndex;
+    if (comment) html += wrap("comment", text);
+    else if (edge) {
+      html += wrap("type", `\\${edge}`) + space + wrap("punctuation", "{") + wrap("value", environment) + wrap("punctuation", "}");
+      if (mathEnvironments.test(environment)) math = edge === "begin";
+      if (edge === "begin" && rawEnvironments.test(environment)) {
+        const end = line.indexOf(`\\end{${environment}}`, last);
+        if (end < 0) {
+          raw = environment;
+          return html + escape(line.slice(last));
+        }
+        html += escape(line.slice(last, end));
+        last = scan.lastIndex = end;
+      }
+    } else if (command) {
+      html += wrap(/^\\(usepackage|documentclass)$/.test(command) ? "keyword" : "type", command);
+      textNext = textCommands.test(command);
+      continue;
+    } else if (symbol) {
+      if (symbol === "\\(" || symbol === "\\[") math = true;
+      if (symbol === "\\)" || symbol === "\\]") math = false;
+      html += wrap(symbol === "\\\\" ? "type" : "literal", symbol);
+    } else if (dollar) {
+      math = !math;
+      html += wrap("string", dollar);
+    } else {
+      if (brace === "{") {
+        groups.push(math);
+        if (textNext) math = false;
+      }
+      if (brace === "}" && groups.length) math = groups.pop();
+      html += wrap(brace === "{" || brace === "}" ? "punctuation" : math && "string", brace);
+    }
+    textNext = false;
+  }
+  return html + wrap(math && "string", line.slice(last));
 }
 
 let rows = [];
