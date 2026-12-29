@@ -305,6 +305,7 @@ function showInCode(point) {
   const line = locatePoint(synctex, point.page, point.x, point.y);
   const row = rows[line - 1];
   if (!row) return;
+  setCollapsed(false);
   select(row);
   row.scrollIntoView({ block: "center", behavior: "smooth" });
 }
@@ -319,10 +320,25 @@ $("toCode").addEventListener("click", () => {
 
 const panes = document.querySelector(".panes");
 const divider = $("divider");
+let sourceTop = 0;
+function setCollapsed(collapsed) {
+  if (panes.classList.contains("collapsed") === collapsed) return;
+  if (collapsed) sourceTop = source.scrollTop;
+  panes.classList.toggle("collapsed", collapsed);
+  if (!collapsed) source.scrollTop = sourceTop;
+  const label = collapsed ? "Show code" : "Hide code";
+  $("collapse").dataset.tip = label;
+  $("collapse").setAttribute("aria-label", label);
+  $("collapse").setAttribute("aria-expanded", !collapsed);
+}
+$("collapse").addEventListener("click", () => setCollapsed(!panes.classList.contains("collapsed")));
+if (matchMedia("(max-width: 800px)").matches) setCollapsed(true);
+let splitAtStart = "";
 divider.addEventListener("pointerdown", event => {
   if (event.target.closest("button")) return;
   event.preventDefault();
   divider.setPointerCapture(event.pointerId);
+  splitAtStart = panes.style.getPropertyValue("--split");
   panes.classList.add("dragging");
 });
 divider.addEventListener("pointermove", event => {
@@ -330,6 +346,8 @@ divider.addEventListener("pointermove", event => {
   const box = panes.getBoundingClientRect();
   const stacked = matchMedia("(max-width: 800px)").matches;
   const share = stacked ? (event.clientY - box.top) / box.height : (event.clientX - box.left) / box.width;
-  panes.style.setProperty("--split", `${Math.min(85, Math.max(15, share * 100))}%`);
+  setCollapsed(share < 0.1);
+  const split = share < 0.1 ? splitAtStart : `${Math.min(85, Math.max(15, share * 100))}%`;
+  panes.style.setProperty("--split", split);
 });
 divider.addEventListener("lostpointercapture", () => panes.classList.remove("dragging"));
