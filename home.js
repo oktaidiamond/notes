@@ -83,6 +83,7 @@ function drawField() {
       tick.dataset.x = x;
       tick.dataset.y = y;
       tick.dataset.angle = angle;
+      tick.setAttribute("stroke-opacity", Math.min(1, Math.max(0, (Math.hypot(x - (width - 34), y - 30) - 25) / 130)));
     }
   }
 }
