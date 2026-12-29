@@ -15,6 +15,7 @@ const line = points => "M" + points.map(p => p.map(v => v.toFixed(1)).join(" "))
 const figures = {
   math55(svg) {
     [[78, 50], [122, 50], [100, 84]].forEach(([x, y], i) => {
+      add(svg, "circle", { cx: x, cy: y, r: 38, class: "shade", style: `--delay:${0.6 + i * 0.15}s` });
       stroke(svg, `M ${x} ${y - 38} a 38 38 0 1 1 0 76 a 38 38 0 1 1 0 -76`, i * 0.25);
     });
   },

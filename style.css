@@ -39,6 +39,7 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .plate .gold { stroke: var(--accent); }
 .plate circle { fill: var(--line); stroke: var(--card); stroke-width: 1.5; }
 .plate circle.gold { fill: var(--accent); stroke: var(--card); }
+.plate circle.shade { fill-opacity: 0.16; stroke: none; animation: fade 0.8s var(--delay) ease both; }
 .plate rect { fill: color-mix(in srgb, var(--line) 16%, transparent); stroke-width: 1; }
 .draw { stroke-dasharray: 1 1; animation: draw 0.8s var(--delay) ease both; }
 .pop { transform-box: fill-box; transform-origin: center; animation: pop 0.45s var(--delay) cubic-bezier(0.3, 1.6, 0.5, 1) both; }
