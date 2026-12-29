@@ -5,6 +5,7 @@ const { EventBus, PDFLinkService, PDFViewer } = await import("https://cdn.jsdeli
 pdfjs.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
 
 const names = { cs61a: "CS 61A", math52: "MATH 52", math53: "MATH 53", math54: "MATH 54", math55: "MATH 55" };
+const catalog = { cs61a: 1044241, math52: 1145002, math53: 1147021, math54: 1147051, math55: 1147081 };
 const requested = new URLSearchParams(location.search).get("c");
 const course = Object.hasOwn(names, requested) ? requested : "math55";
 const pdf = `/${course}-notes/${course}.pdf`;
@@ -14,6 +15,7 @@ const $ = id => document.getElementById(id);
 
 document.title = `${names[course]} · Course Notes`;
 $("name").textContent = names[course];
+$("name").href = `https://undergraduate.catalog.berkeley.edu/courses/${catalog[course]}`;
 $("pdf").href = pdf;
 $("pdf").download = `${course}.pdf`;
 $("tex").href = tex;
