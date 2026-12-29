@@ -14,16 +14,15 @@ function dot(svg, x, y, delay, radius = 4, extra = "") {
 const line = points => "M" + points.map(p => p.map(v => v.toFixed(1)).join(" ")).join("L");
 const figures = {
   math55(svg) {
-    const ring = (radius, turn) => Array.from({ length: 5 }, (_, i) => {
-      const angle = -Math.PI / 2 + (i + turn) * 2 * Math.PI / 5;
-      return [100 + radius * Math.cos(angle), 69 + radius * Math.sin(angle)];
-    });
-    const outer = ring(56, 0);
-    const inner = ring(28, 0);
-    outer.forEach((p, i) => stroke(svg, line([p, outer[(i + 1) % 5]]), i * 0.08));
-    outer.forEach((p, i) => stroke(svg, line([p, inner[i]]), 0.4 + i * 0.05));
-    inner.forEach((p, i) => stroke(svg, line([p, inner[(i + 2) % 5]]), 0.65 + i * 0.08, "gold"));
-    [...outer, ...inner].forEach(([x, y], i) => dot(svg, x, y, 0.1 + i * 0.07));
+    const y = i => 17 + i * 32;
+    const edges = [[0, 0], [1, 1], [2, 2], [3, 3]];
+    const matched = [[0, 1], [1, 3], [2, 0], [3, 2]];
+    edges.forEach(([u, v], i) => stroke(svg, line([[55, y(u)], [145, y(v)]]), i * 0.08, "faint"));
+    matched.forEach(([u, v], i) => stroke(svg, line([[55, y(u)], [145, y(v)]]), 0.45 + i * 0.16, "bold"));
+    for (let i = 0; i < 4; i++) {
+      dot(svg, 55, y(i), i * 0.07, 4.5);
+      dot(svg, 145, y(i), 0.15 + i * 0.07, 4.5);
+    }
   },
   cs61a(svg) {
     const build = (n, x, y, spread, depth) => {
