@@ -27,8 +27,8 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .theme svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .theme .sun, .theme.dark .moon { display: none; }
 .theme.dark .sun { display: block; }
-.hero .theme { position: absolute; top: 1rem; right: 1rem; }
-.theme[data-tip]::after { left: auto; right: 0; transform: none; }
+.hero .theme { position: absolute; top: 1rem; left: 1rem; }
+.theme[data-tip]::after { left: 0; transform: none; }
 .courses { list-style: none; margin: 2.5rem 0 4rem; padding: 0; display: grid; gap: 1rem; }
 .courses li { position: relative; display: grid; grid-template-columns: 12.5rem 1fr; align-items: center; gap: 1.75rem; padding: 1rem 1.5rem 1rem 1rem; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; }
 .courses li:hover, .courses li:focus-within { transform: translateY(-3px); border-color: var(--line); box-shadow: 0 14px 30px -18px #0006; }
@@ -60,12 +60,12 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   .bar { gap: 0.5rem; padding: 0.6rem 0.75rem; }
   .bar .button { padding: 0.35rem 0.6rem; font-size: 0.8rem; }
   .bar h1 { font-size: 1.1rem; order: -2; flex: 1; }
-  .bar .button.theme { order: -1; flex: none; width: 2rem; height: 2rem; padding: 0; }
+  .bar .button.theme { order: -3; flex: none; width: 2rem; height: 2rem; padding: 0; }
   .bar::after { content: ""; order: -1; flex-basis: 100%; margin-top: -0.5rem; }
   .bar .button { flex: 1; text-align: center; }
 }
 .viewer { height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
-.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; padding: 0.65rem 1rem; border-bottom: 1px solid var(--rule); view-transition-name: top; }
+.bar { position: relative; z-index: 15; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; padding: 0.65rem 1rem; border-bottom: 1px solid var(--rule); view-transition-name: top; }
 .back { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; }
 .back svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .bar h1 { margin: 0 auto 0 0; font: 700 1.3rem/1.2 var(--serif); }
