@@ -21,6 +21,7 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .hero .wrap { position: relative; padding-top: 5rem; padding-bottom: 4rem; pointer-events: none; }
 .hero h1 { margin: 0; font: 400 clamp(2.8rem, 9vw, 5.2rem)/1.05 var(--serif); }
 .hero p { margin: 0.9rem 0 0; font: 1.15rem/1.6 var(--serif); color: var(--muted); max-width: 24rem; text-wrap: balance; }
+.kern { margin-right: -0.083em; }
 .me { color: inherit; pointer-events: auto; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--rule); transition: color 0.2s, text-decoration-color 0.2s; }
 .me:hover { color: var(--ink); text-decoration-color: currentColor; }
 #field { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--ink); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; -webkit-mask-image: linear-gradient(90deg, transparent 45%, #000 75%); mask-image: linear-gradient(90deg, transparent 45%, #000 75%); }
