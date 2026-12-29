@@ -28,7 +28,7 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .theme svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .theme .sun, .theme.dark .moon { display: none; }
 .theme.dark .sun { display: block; }
-.hero .theme { position: absolute; top: 1rem; left: 1rem; }
+.hero .theme { position: absolute; top: 0.736rem; left: 1rem; }
 .theme[data-tip]::after { left: 0; transform: none; }
 .courses { list-style: none; margin: 2.5rem 0 4rem; padding: 0; display: grid; gap: 1rem; }
 .courses li { position: relative; display: grid; grid-template-columns: 12.5rem 1fr; align-items: center; gap: 1.75rem; padding: 1rem 1.5rem 1rem 1rem; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; }
@@ -56,6 +56,7 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .button:active { transform: scale(0.96); }
 @media (max-width: 720px) {
   .hero .wrap { padding-top: 3.25rem; padding-bottom: 2.5rem; }
+  .hero .button.theme { top: 0.65rem; width: 2rem; height: 2rem; }
   .courses li { grid-template-columns: 7rem 1fr; gap: 0.75rem 1rem; padding: 1rem; }
   #field { opacity: 0.5; }
   .bar { gap: 0.5rem; padding: 0.6rem 0.75rem; }

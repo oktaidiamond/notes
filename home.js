@@ -14,15 +14,9 @@ function dot(svg, x, y, delay, radius = 4, extra = "") {
 const line = points => "M" + points.map(p => p.map(v => v.toFixed(1)).join(" ")).join("L");
 const figures = {
   math55(svg) {
-    const y = i => 17 + i * 32;
-    const edges = [[0, 0], [1, 1], [2, 2], [3, 3]];
-    const matched = [[0, 1], [1, 3], [2, 0], [3, 2]];
-    edges.forEach(([u, v], i) => stroke(svg, line([[55, y(u)], [145, y(v)]]), i * 0.08, "faint"));
-    matched.forEach(([u, v], i) => stroke(svg, line([[55, y(u)], [145, y(v)]]), 0.45 + i * 0.16, "bold"));
-    for (let i = 0; i < 4; i++) {
-      dot(svg, 55, y(i), i * 0.07, 4.5);
-      dot(svg, 145, y(i), 0.15 + i * 0.07, 4.5);
-    }
+    [[78, 50], [122, 50], [100, 84]].forEach(([x, y], i) => {
+      stroke(svg, `M ${x} ${y - 38} a 38 38 0 1 1 0 76 a 38 38 0 1 1 0 -76`, i * 0.25);
+    });
   },
   cs61a(svg) {
     const build = (n, x, y, spread, depth) => {
