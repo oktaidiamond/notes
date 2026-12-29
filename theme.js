@@ -26,7 +26,8 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
       localStorage.setItem("theme", chosen);
     } catch {}
-    apply();
+    if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.startViewTransition(apply);
+    else apply();
   });
 });
 system.addEventListener("change", apply);
