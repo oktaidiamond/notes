@@ -1,8 +1,8 @@
-import * as pdfjs from "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs";
+import * as pdfjs from "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/pdf.min.mjs";
 import { parseSynctex, locateLine, locatePoint } from "./synctex.js";
 
-const { EventBus, PDFLinkService, PDFViewer } = await import("https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/web/pdf_viewer.mjs");
-pdfjs.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
+const { EventBus, PDFLinkService, PDFViewer } = await import("https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/web/pdf_viewer.mjs");
+pdfjs.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/pdf.worker.min.mjs";
 
 const names = { cs61a: "CS 61A", math52: "MATH 52", math53: "MATH 53", math54: "MATH 54", math55: "MATH 55" };
 const catalog = { cs61a: 1044241, math52: 1145002, math53: 1147021, math54: 1147051, math55: 1147081 };
@@ -183,7 +183,7 @@ function present() {
   beforePresenting = { fit, scale: viewer.currentScale };
   stage.requestFullscreen();
 }
-if (!stage.requestFullscreen) $("present").hidden = true;
+if (!stage.requestFullscreen) $("present").hidden = $("present").nextElementSibling.hidden = true;
 document.addEventListener("fullscreenchange", () => {
   const page = viewer.currentPageNumber;
   if (document.fullscreenElement === stage) {
