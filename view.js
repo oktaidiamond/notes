@@ -123,6 +123,16 @@ const container = $("viewerContainer");
 const eventBus = new EventBus();
 const linkService = new PDFLinkService({ eventBus, externalLinkTarget: 2 });
 const findController = new PDFFindController({ eventBus, linkService });
+const scrollToMatch = findController.scrollMatchIntoView;
+findController.scrollMatchIntoView = function (match) {
+  scrollToMatch.call(this, match);
+  const bar = document.getElementById("find");
+  if (bar.hidden || !match.element) return;
+  const box = bar.getBoundingClientRect();
+  const found = match.element.getBoundingClientRect();
+  const covered = box.bottom + 8 - found.top;
+  if (covered > 0 && found.right > box.left) document.getElementById("viewerContainer").scrollTop -= covered;
+};
 const viewer = new PDFViewer({ container, eventBus, linkService, findController, removePageBorders: true });
 linkService.setViewer(viewer);
 let fit = "page-width";
