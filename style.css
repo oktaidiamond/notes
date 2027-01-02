@@ -120,6 +120,8 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .tool .fill { fill: currentColor; stroke: none; }
 .pdfViewer.inverted .page canvas { filter: invert(0.9) hue-rotate(180deg); }
 .pdfViewer.inverted .page { background: #1a1a1a; }
+.pdfViewer .textLayer .highlight { background-color: rgb(59 126 161 / 0.35); }
+.pdfViewer .textLayer .highlight.selected { background-color: rgb(253 181 21 / 0.55); }
 #page { width: 3.5rem; padding: 0.15rem 0.3rem; border: 1px solid var(--rule); border-radius: 6px; background: none; color: inherit; font: inherit; text-align: center; -moz-appearance: textfield; appearance: textfield; }
 #page::-webkit-inner-spin-button { display: none; }
 .spaced { margin-left: 0.6rem; }
