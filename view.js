@@ -124,14 +124,25 @@ const eventBus = new EventBus();
 const linkService = new PDFLinkService({ eventBus, externalLinkTarget: 2 });
 const findController = new PDFFindController({ eventBus, linkService });
 const scrollToMatch = findController.scrollMatchIntoView;
+let findStart = null;
 findController.scrollMatchIntoView = function (match) {
+  const pending = this._scrollMatches;
   scrollToMatch.call(this, match);
-  const bar = document.getElementById("find");
-  if (bar.hidden || !match.element) return;
-  const box = bar.getBoundingClientRect();
+  if (!pending || this._scrollMatches || !findStart) return;
+  const view = document.getElementById("viewerContainer");
+  const frame = view.getBoundingClientRect();
   const found = match.element.getBoundingClientRect();
-  const covered = box.bottom + 8 - found.top;
-  if (covered > 0 && found.right > box.left) document.getElementById("viewerContainer").scrollTop -= covered;
+  const bar = document.getElementById("find").getBoundingClientRect();
+  const top = found.top - frame.top + view.scrollTop;
+  const left = found.left - frame.left + view.scrollLeft;
+  const y = top - findStart.top;
+  const x = left - findStart.left;
+  const covered = y < bar.bottom - frame.top && x + found.width > bar.left - frame.left;
+  const seenY = y >= 0 && y + found.height <= view.clientHeight && !covered;
+  const seenX = x >= 0 && x + found.width <= view.clientWidth;
+  view.scrollTop = seenY ? findStart.top : top - (view.clientHeight - found.height) / 2;
+  view.scrollLeft = seenX ? findStart.left : left - (view.clientWidth - found.width) / 2;
+  findStart = { top: view.scrollTop, left: view.scrollLeft };
 };
 const viewer = new PDFViewer({ container, eventBus, linkService, findController, removePageBorders: true });
 linkService.setViewer(viewer);
@@ -203,6 +214,7 @@ const findBar = $("find");
 const query = $("query");
 function find(again, previous = false) {
   if (!query.value) $("matches").textContent = "";
+  findStart = { top: container.scrollTop, left: container.scrollLeft };
   eventBus.dispatch("find", { source: findBar, type: again ? "again" : "", query: query.value, caseSensitive: false, entireWord: false, highlightAll: true, findPrevious: previous, matchDiacritics: false });
 }
 function openFind() {
