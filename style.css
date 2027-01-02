@@ -86,7 +86,7 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .back, .get { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; }
 .back svg, .get svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .bar h1 { margin: 0 auto 0 0; font: 700 1.3rem/1.2 var(--serif); }
-.panes { flex: 1; min-height: 0; display: grid; grid-template-columns: var(--split, 25%) 10px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+.panes { flex: 1; min-height: 0; display: grid; grid-template-columns: min(var(--split, 25%), calc(100% - 330px)) 10px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
 #source { margin: 0; padding: 0.75rem 0; overflow: auto; background: light-dark(#fff, #272822); color: light-dark(#000, #f8f8f2); font: 13px/1.65 ui-monospace, Menlo, Consolas, monospace; counter-reset: line; animation: fade 0.4s ease both; }
 .row { display: block; position: relative; padding: 0 1rem 0 4.25rem; white-space: pre-wrap; overflow-wrap: anywhere; min-height: 1.65em; counter-increment: line; }
 .row::before { content: counter(line); position: absolute; left: 0; width: 3.25rem; text-align: right; color: light-dark(#333, #8f908a); opacity: 0.6; -webkit-user-select: none; user-select: none; }
@@ -160,7 +160,7 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .collapsed #collapse svg { scale: -1 1; }
 @keyframes fade { from { opacity: 0; } }
 @media (max-width: 800px) {
-  .panes { grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--split, 25%) 28px minmax(0, 1fr); }
+  .panes { grid-template-columns: minmax(0, 1fr); grid-template-rows: min(var(--split, 25%), max(25%, calc(100% - 268px))) 28px minmax(0, 1fr); }
   #divider, .panes.dragging { cursor: row-resize; }
   #divider::after, #divider:hover::after, .dragging #divider::after { width: 48px; height: 4px; }
   .jumps { top: 50%; left: auto; right: 0.75rem; transform: translateY(-50%); flex-direction: row; }

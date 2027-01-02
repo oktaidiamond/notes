@@ -162,7 +162,11 @@ const zoomButton = $("zoom");
 function toggleMenu(open) {
   menu.hidden = !open;
   zoomButton.setAttribute("aria-expanded", open);
-  if (open) $("percent").value = zoomButton.textContent;
+  if (!open) return;
+  $("percent").value = zoomButton.textContent;
+  menu.style.maxHeight = "";
+  const room = innerHeight - menu.getBoundingClientRect().top - 8;
+  menu.style.maxHeight = `min(30rem, ${Math.max(room, 96)}px)`;
 }
 zoomButton.addEventListener("click", () => toggleMenu(menu.hidden));
 document.addEventListener("pointerdown", event => { if (!event.target.closest(".zoom")) toggleMenu(false); });
