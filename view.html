@@ -40,6 +40,7 @@
 <section class="preview">
 <div class="tools">
 <span class="gap"></span>
+<button class="tool" id="search" type="button" data-tip="Search the PDF" data-shortcut="F" aria-label="Search the PDF" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4"/><path d="M10 10l3.5 3.5"/></svg></button>
 <button class="tool" id="invert" type="button" aria-pressed="false" data-tip="Invert PDF preview colors" aria-label="Invert PDF preview colors"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path class="fill" d="M8 2.5a5.5 5.5 0 0 1 0 11z"/></svg></button>
 <button class="tool" id="previous" type="button" data-tip="Previous page" aria-label="Previous page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 10l4-4 4 4"/></svg></button>
 <button class="tool" id="next" type="button" data-tip="Next page" aria-label="Next page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
@@ -63,6 +64,13 @@
 <button type="button" data-zoom="50"><span>50%</span></button><button type="button" data-zoom="75"><span>75%</span></button><button type="button" data-zoom="100"><span>100%</span></button><button type="button" data-zoom="150"><span>150%</span></button><button type="button" data-zoom="200"><span>200%</span></button><button type="button" data-zoom="400"><span>400%</span></button>
 </div>
 </div>
+</div>
+<div id="find" role="search" hidden>
+<input id="query" type="text" placeholder="Search the PDF" aria-label="Search the PDF" autocomplete="off" enterkeyhint="search">
+<span id="matches" aria-live="polite"></span>
+<button class="tool" id="findPrevious" type="button" aria-label="Previous match"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 10l4-4 4 4"/></svg></button>
+<button class="tool" id="findNext" type="button" aria-label="Next match"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+<button class="tool" id="findClose" type="button" aria-label="Close search"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
 </div>
 <div class="stage">
 <div id="viewerContainer" tabindex="0"><div id="viewer" class="pdfViewer"></div></div>

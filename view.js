@@ -1,7 +1,7 @@
 import * as pdfjs from "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/pdf.min.mjs";
 import { parseSynctex, locateLine, locatePoint } from "./synctex.js";
 
-const { EventBus, PDFLinkService, PDFViewer } = await import("https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/web/pdf_viewer.mjs");
+const { EventBus, PDFFindController, PDFLinkService, PDFViewer } = await import("https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/web/pdf_viewer.mjs");
 pdfjs.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/pdf.worker.min.mjs";
 
 const names = { cs61a: "CS 61A", math52: "MATH 52", math53: "MATH 53", math54: "MATH 54", math55: "MATH 55" };
@@ -122,7 +122,8 @@ const sourceReady = fetch(tex, { cache: "no-cache" })
 const container = $("viewerContainer");
 const eventBus = new EventBus();
 const linkService = new PDFLinkService({ eventBus, externalLinkTarget: 2 });
-const viewer = new PDFViewer({ container, eventBus, linkService, removePageBorders: true });
+const findController = new PDFFindController({ eventBus, linkService });
+const viewer = new PDFViewer({ container, eventBus, linkService, findController, removePageBorders: true });
 linkService.setViewer(viewer);
 let fit = "page-width";
 
@@ -188,6 +189,46 @@ menu.addEventListener("click", event => {
   toggleMenu(false);
 });
 
+const findBar = $("find");
+const query = $("query");
+function find(again, previous = false) {
+  if (!query.value) $("matches").textContent = "";
+  eventBus.dispatch("find", { source: findBar, type: again ? "again" : "", query: query.value, caseSensitive: false, entireWord: false, highlightAll: true, findPrevious: previous, matchDiacritics: false });
+}
+function openFind() {
+  if (!viewer.pdfDocument) return;
+  const wasHidden = findBar.hidden;
+  findBar.hidden = false;
+  $("search").setAttribute("aria-expanded", true);
+  query.focus();
+  query.select();
+  if (wasHidden && query.value) find(false);
+}
+function closeFind() {
+  if (findBar.hidden) return;
+  findBar.hidden = true;
+  $("search").setAttribute("aria-expanded", false);
+  eventBus.dispatch("findbarclose", { source: findBar });
+  container.focus({ preventScroll: true });
+}
+function showMatches({ current, total }) {
+  $("matches").textContent = query.value ? `${current} / ${total}` : "";
+}
+eventBus.on("updatefindmatchescount", event => showMatches(event.matchesCount));
+eventBus.on("updatefindcontrolstate", event => { if (event.state !== 3) showMatches(event.matchesCount); });
+$("search").addEventListener("click", () => findBar.hidden ? openFind() : closeFind());
+$("findClose").addEventListener("click", closeFind);
+$("findPrevious").addEventListener("click", () => find(true, true));
+$("findNext").addEventListener("click", () => find(true));
+query.addEventListener("input", () => find(false));
+query.addEventListener("keydown", event => {
+  if (event.key !== "Enter") return;
+  event.preventDefault();
+  find(true, event.shiftKey);
+});
+let inPdf = false;
+document.addEventListener("pointerdown", event => { inPdf = Boolean(event.target.closest(".preview")); });
+
 const stage = document.querySelector(".stage");
 let beforePresenting = null;
 function present() {
@@ -219,7 +260,10 @@ const shortcut = key => (mac ? "⌘" : "Ctrl+") + key;
 for (const node of document.querySelectorAll("kbd[data-key]")) node.textContent = shortcut(node.dataset.key);
 for (const node of document.querySelectorAll("[data-shortcut]")) node.dataset.tip += `\n${shortcut(node.dataset.shortcut)}`;
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape") toggleMenu(false);
+  if (event.key === "Escape") {
+    toggleMenu(false);
+    closeFind();
+  }
   if (stage.classList.contains("presenting")) {
     const amount = { ArrowRight: 1, ArrowDown: 1, PageDown: 1, " ": 1, ArrowLeft: -1, ArrowUp: -1, PageUp: -1 }[event.key];
     if (amount) {
@@ -229,6 +273,11 @@ document.addEventListener("keydown", event => {
     return;
   }
   if (mac ? !event.metaKey : !event.ctrlKey) return;
+  if (event.key.toLowerCase() === "f" && inPdf && viewer.pdfDocument) {
+    event.preventDefault();
+    openFind();
+    return;
+  }
   const action = { "=": () => zoomBy(1.15), "+": () => zoomBy(1.15), "-": () => zoomBy(1 / 1.15), "0": () => setFit("page-width"), "9": () => setFit("page-height") }[event.key];
   if (!action) return;
   event.preventDefault();
