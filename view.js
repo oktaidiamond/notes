@@ -8,6 +8,13 @@ const names = { cs61a: "CS 61A", math52: "MATH 52", math53: "MATH 53", math54: "
 const catalog = { cs61a: 1044241, math52: 1145002, math53: 1147021, math54: 1147051, math55: 1147081 };
 const requested = new URLSearchParams(location.search).get("c");
 const course = Object.hasOwn(names, requested) ? requested : "math55";
+const overleaf = {
+  cs61a: "6b24870210fb7863c457ece0/share#c3d66674b93f09e22b3ea97b1dbcd5e8e32b971452a79492",
+  math52: "68b9e3373caacf93361e87f0/share#20c262228db9955733899a7f181230bdb439579a17eab0f5",
+  math53: "696703ed81a4793389b2064c/share#7dfa62e137b4b6b3b0965a4eb3c6df5ff8ffdec96fcdfc19",
+  math54: "696704527bcd88fcf3f121d7/share#cb45293856cde87c17aaa9d8cf90671a06946a52b56a382d",
+  math55: "6a905d10bc29fcd463b991b5/share#a22e31152256cbeba8a28ea9832567c2cf96cc0bbb13c001"
+};
 const pdf = `/${course}-notes/${course}.pdf`;
 const tex = `/${course}-notes/main.tex`;
 const sync = `/${course}-notes/main.synctex.gz`;
@@ -16,6 +23,7 @@ const $ = id => document.getElementById(id);
 document.title = `${names[course]} · Course Notes`;
 $("name").textContent = names[course];
 $("name").href = `https://undergraduate.catalog.berkeley.edu/courses/${catalog[course]}`;
+$("overleaf").href = `https://www.overleaf.com/project/${overleaf[course]}`;
 $("pdf").href = pdf;
 $("pdf").download = `${course}.pdf`;
 $("tex").href = tex;
