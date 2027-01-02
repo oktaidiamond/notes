@@ -83,8 +83,8 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .bar { position: relative; z-index: 15; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; padding: 0.65rem 1rem; border-bottom: 1px solid var(--rule); view-transition-name: top; }
 #name { color: inherit; text-decoration: none; transition: color 0.2s; }
 #name:hover { color: var(--muted); }
-.back { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; }
-.back svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.back, .get { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; }
+.back svg, .get svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .bar h1 { margin: 0 auto 0 0; font: 700 1.3rem/1.2 var(--serif); }
 .panes { flex: 1; min-height: 0; display: grid; grid-template-columns: var(--split, 25%) 10px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
 #source { margin: 0; padding: 0.75rem 0; overflow: auto; background: light-dark(#fff, #272822); color: light-dark(#000, #f8f8f2); font: 13px/1.65 ui-monospace, Menlo, Consolas, monospace; counter-reset: line; animation: fade 0.4s ease both; }

@@ -116,7 +116,7 @@ const sourceReady = fetch(tex, { cache: "no-cache" })
     rows = [...source.children];
   })
   .catch(() => {
-    source.innerHTML = '<p class="status">The source didn’t load. Refresh the page, or use Download .tex.</p>';
+    source.innerHTML = '<p class="status">The source didn’t load. Refresh the page, or download the .tex file.</p>';
   });
 
 const container = $("viewerContainer");
@@ -140,7 +140,7 @@ const documentReady = pdfjs.getDocument(pdf).promise
     linkService.setDocument(loaded);
   })
   .catch(() => {
-    $("problem").textContent = "The PDF didn’t load. Refresh the page, or use Download .pdf.";
+    $("problem").textContent = "The PDF didn’t load. Refresh the page, or download the .pdf file.";
   });
 
 function setZoom(scale) {
